@@ -1,0 +1,250 @@
+/**
+ * Gold Rates Frontend Styles
+ * Mobile-first responsive design with smooth animations
+ */
+
+/* Container */
+.sgr-cards-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 0px;
+  max-width: 100%;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+/* Card Design */
+.sgr-card {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Hover effect */
+.sgr-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Animated background gradient on hover */
+.sgr-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 191, 0, 0.05) 0%,
+    rgba(255, 191, 0, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.sgr-card:hover::before {
+  opacity: 1;
+}
+
+/* Card Header */
+.sgr-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/* Badge (Karat) */
+.sgr-badge {
+  background: linear-gradient(135deg, #ffbf00 0%, #ff9500 100%);
+  color: #1a1a1a;
+  font-weight: 700;
+  padding: 1px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(255, 191, 0, 0.2);
+}
+
+/* Percentage */
+.sgr-percentage {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Card Body */
+.sgr-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* Price Row */
+.sgr-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.sgr-price-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Label */
+.sgr-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+/* Price Values */
+.sgr-price {
+  font-family: "SF Mono", "Monaco", "Consolas", monospace;
+  font-size: 15px;
+  font-weight: 600;
+  transition: none;
+}
+
+/* Buy Price - Green */
+.sgr-buy-price {
+  color: #4caf50;
+}
+
+/* Sell Price - Red */
+.sgr-sell-price {
+  color: #f44336;
+}
+
+/* Price Update Animation - Disabled */
+.sgr-price-updating {
+  /* No animation */
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 600px) {
+  .sgr-cards-container {
+    grid-template-columns: repeat(auto-fit, 250px);
+    gap: 20px;
+    padding: 0px;
+    justify-content: center;
+  }
+
+  .sgr-card {
+    padding: 20px;
+    width: 100%;
+  }
+
+  .sgr-price {
+    font-size: 15px;
+  }
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 1024px) {
+  .sgr-cards-container {
+    grid-template-columns: repeat(auto-fit, 250px);
+    gap: 20px;
+    padding: 0px;
+    justify-content: center;
+  }
+
+  .sgr-card {
+    padding: 20px;
+    width: 100%;
+  }
+
+  .sgr-badge {
+    font-size: 13px;
+    padding: 1px 14px;
+  }
+
+  .sgr-percentage {
+    font-size: 13px;
+  }
+
+  .sgr-price {
+    font-size: 15px;
+  }
+}
+
+/* Large Desktop: Better spacing */
+@media (min-width: 1440px) {
+  .sgr-cards-container {
+    gap: 24px;
+    padding: 0px;
+  }
+
+  .sgr-card {
+    padding: 20px;
+    width: 100%;
+  }
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+  .sgr-cards-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0px;
+  }
+  .sgr-card {
+    padding: 10px;
+    width: 100%;
+  }
+
+  .sgr-badge {
+    font-size: 13px;
+    padding: 1px 12px;
+  }
+
+  .sgr-percentage {
+    font-size: 12px;
+  }
+
+  .sgr-price {
+    font-size: 13px;
+  }
+
+  .sgr-label {
+    font-size: 13px;
+  }
+}
+
+/* Accessibility - Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sgr-card,
+  .sgr-badge,
+  .sgr-price {
+    transition: none;
+    animation: none;
+  }
+
+  .sgr-card:hover {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .sgr-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .sgr-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
